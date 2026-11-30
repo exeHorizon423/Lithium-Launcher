@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_name">PojavLauncher (Minecraft: Java Edition for Android)</string>
-    <string name="app_short_name">PojavLauncher</string>
+    <string name="app_name">Lithium Launcher</string>
+    <string name="app_short_name">Lithium Launcher</string>
 
     <!-- Action bar part -->
 
@@ -431,4 +431,6 @@
     <string name="bta_installer_nightly_versions">Nightly BTA versions</string>
     <string name="newdl_extracting_native_libraries">Extracting native libraries (%d/%d)</string>
     <string name="toast_not_available_demo">This is not available in demo mode</string>
+    <string name="lithium_tagline">Minecraft: Java Edition on Android</string>
+    <string name="lithium_edit_profile">Edit profile</string>
 </resources>

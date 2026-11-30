@@ -47,6 +47,14 @@ jobs:
             cp -r "$RUNNER_TEMP/apk/assets/components/$d" app_pojavlauncher/src/main/assets/components/
           done
 
+      - name: Keep only the ARM64 runtimes
+        run: |
+          cd app_pojavlauncher/src/main/assets/components
+          for d in jre jre-new jre-21; do
+            test -f "$d/bin-arm64.tar.xz"
+            rm -f "$d/bin-arm.tar.xz" "$d/bin-x86.tar.xz" "$d/bin-x86_64.tar.xz"
+          done
+
       - name: Build helper JARs
         run: |
           bash scripts/languagelist_updater.sh
