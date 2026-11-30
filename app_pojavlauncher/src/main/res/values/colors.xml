@@ -4,11 +4,11 @@
     <color name="control_button_pressed_color">#4D000000</color>
 
     <color name="minebutton_color">#3C8527</color>
-    <color name="background_app">#121314</color>
+    <color name="background_app">#111313</color>
     <color name="divider">@color/background_overlay</color>
-    <color name="background_overlay">#34383C</color>
-    <color name="background_status_bar">#1A1C1E</color>
-    <color name="background_bottom_bar">#1E2022</color>
+    <color name="background_overlay">#2F3436</color>
+    <color name="background_status_bar">#181A1B</color>
+    <color name="background_bottom_bar">#1A1D1E</color>
 
     <color name="primary_text">#FFFFFF</color>
     <color name="secondary_text">#A9B0B6</color>

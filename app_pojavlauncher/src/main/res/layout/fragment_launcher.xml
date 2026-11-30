@@ -1,142 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/fragment_menu_main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/background_app">
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/mc_version_spinner">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="12dp">
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="180dp"
-            android:background="@drawable/lithium_card"
-            android:padding="1dp">
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:src="@drawable/lithium_hero"
-                android:importantForAccessibility="no"/>
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/app_short_name"
-                    android:textColor="@color/primary_text"
-                    android:textSize="24sp"
-                    android:textStyle="bold"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/lithium_tagline"
-                    android:textColor="@color/lithium_accent"
-                    android:textSize="13sp"/>
-            </LinearLayout>
-        </FrameLayout>
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/news_button"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/lithium_card"
-                android:textColor="@color/primary_text"
-                android:textAllCaps="false"
-                android:drawableStart="@drawable/ic_menu_news"
-                android:text="@string/mcl_tab_wiki"/>
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/custom_control_button"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/lithium_card"
-                android:textColor="@color/primary_text"
-                android:textAllCaps="false"
-                android:drawableStart="@drawable/ic_menu_custom_controls"
-                android:text="@string/mcl_option_customcontrol"/>
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/install_jar_button"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/lithium_card"
-                android:textColor="@color/primary_text"
-                android:textAllCaps="false"
-                android:drawableStart="@drawable/ic_menu_install_jar"
-                android:text="@string/main_install_jar_file"/>
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/share_logs_button"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/lithium_card"
-                android:textColor="@color/primary_text"
-                android:textAllCaps="false"
-                android:drawableStart="@android:drawable/ic_menu_share"
-                android:text="@string/main_share_logs"/>
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/open_files_button"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/lithium_card"
-                android:textColor="@color/primary_text"
-                android:textAllCaps="false"
-                android:drawableStart="@drawable/ic_folder"
-                android:text="@string/mcl_button_open_directory"/>
-        </LinearLayout>
-    </ScrollView>
-    <com.kdt.mcgui.mcVersionSpinner
-        android:id="@+id/mc_version_spinner"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:background="@android:color/transparent"
-        android:drawableEnd="@drawable/spinner_arrow"
-        app:drawableEndSize="@dimen/_12sdp"
-        app:drawableEndPadding="@dimen/_1sdp"
-        app:drawableStartIntegerScaling="true"
-        app:drawableStartSize="@dimen/_36sdp"
-        app:layout_constraintBottom_toTopOf="@id/play_button"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/edit_profile_button"/>
-    <ImageButton
-        android:id="@+id/edit_profile_button"
-        android:layout_width="48dp"
-        android:layout_height="0dp"
-        android:background="?android:attr/selectableItemBackground"
-        android:src="@drawable/ic_edit_profile"
-        android:contentDescription="@string/lithium_edit_profile"
-        app:layout_constraintTop_toTopOf="@id/mc_version_spinner"
-        app:layout_constraintBottom_toBottomOf="@id/mc_version_spinner"
-        app:layout_constraintEnd_toEndOf="parent"/>
-    <View
-        android:id="@+id/_background_display_view"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@color/background_bottom_bar"
-        android:translationZ="-1dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="@id/mc_version_spinner"/>
-    <com.kdt.mcgui.MineButton
-        android:id="@+id/play_button"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="14dp"
-        android:text="@string/main_play"
-        android:textAllCaps="true"
-        app:layout_constraintBottom_toBottomOf="parent"/>
-</androidx.constraintlayout.widget.ConstraintLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/fragment_menu_main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/background_app">
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+<FrameLayout android:layout_width="match_parent" android:layout_height="170dp" android:background="@drawable/lithium_card" android:padding="1dp">
+<ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/lithium_hero" android:importantForAccessibility="no"/>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:id="@+id/home_greeting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/primary_text" android:textSize="22sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lithium_tagline" android:textSize="13sp" android:textColor="@color/lithium_accent" />
+</LinearLayout></FrameLayout><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lithium_news" android:textSize="15sp" android:textColor="@color/primary_text" android:textStyle="bold" android:layout_marginTop="14dp" android:layout_marginBottom="6dp"/><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lithium_loading" android:textSize="13sp" android:textColor="@color/secondary_text" android:id="@+id/news_status"/>
+<HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+<LinearLayout android:id="@+id/news_list" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+</HorizontalScrollView><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lithium_news_source" android:textSize="13sp" android:textColor="@color/secondary_text" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lithium_tools" android:textSize="15sp" android:textColor="@color/primary_text" android:textStyle="bold" android:layout_marginTop="14dp" android:layout_marginBottom="6dp"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"><LinearLayout android:id="@+id/custom_control_button" android:layout_width="0dp" android:layout_height="76dp" android:layout_weight="1" android:layout_margin="4dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_card" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/lithium_ic_controller" app:tint="@color/lithium_accent" android:importantForAccessibility="no"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:maxLines="2" android:paddingHorizontal="2dp" android:text="@string/lithium_tool_touch" android:textColor="@color/primary_text" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:id="@+id/controller_button" android:layout_width="0dp" android:layout_height="76dp" android:layout_weight="1" android:layout_margin="4dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_card" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/lithium_ic_controller" app:tint="@color/lithium_accent" android:importantForAccessibility="no"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:maxLines="2" android:paddingHorizontal="2dp" android:text="@string/lithium_tool_gamepad" android:textColor="@color/primary_text" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:id="@+id/install_jar_button" android:layout_width="0dp" android:layout_height="76dp" android:layout_weight="1" android:layout_margin="4dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_card" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_menu_install_jar" app:tint="@color/lithium_accent" android:importantForAccessibility="no"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:maxLines="2" android:paddingHorizontal="2dp" android:text="@string/lithium_tool_jar" android:textColor="@color/primary_text" android:textSize="11sp"/>
+</LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"><LinearLayout android:id="@+id/open_files_button" android:layout_width="0dp" android:layout_height="76dp" android:layout_weight="1" android:layout_margin="4dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_card" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_folder" app:tint="@color/lithium_accent" android:importantForAccessibility="no"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:maxLines="2" android:paddingHorizontal="2dp" android:text="@string/lithium_tool_files" android:textColor="@color/primary_text" android:textSize="11sp"/>
+</LinearLayout><LinearLayout android:id="@+id/share_logs_button" android:layout_width="0dp" android:layout_height="76dp" android:layout_weight="1" android:layout_margin="4dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_card" android:clickable="true" android:focusable="true">
+<ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_share" app:tint="@color/lithium_accent" android:importantForAccessibility="no"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:maxLines="2" android:paddingHorizontal="2dp" android:text="@string/lithium_tool_logs" android:textColor="@color/primary_text" android:textSize="11sp"/>
+</LinearLayout></LinearLayout>
+</LinearLayout>
+</ScrollView>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/background_bottom_bar" android:padding="8dp" android:gravity="center_vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_weight="0" android:background="@drawable/lithium_card">
+<com.kdt.mcgui.mcVersionSpinner android:id="@+id/mc_version_spinner" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" android:drawableEnd="@drawable/spinner_arrow" app:drawableEndSize="@dimen/_12sdp" app:drawableEndPadding="@dimen/_1sdp" app:drawableStartIntegerScaling="true" app:drawableStartSize="36dp"/>
+<ImageButton android:id="@+id/edit_profile_button" android:layout_width="52dp" android:layout_height="match_parent" android:background="?android:attr/selectableItemBackground" android:src="@drawable/ic_edit_profile" android:contentDescription="@string/lithium_edit_profile"/>
+</LinearLayout>
+<com.kdt.mcgui.MineButton android:id="@+id/play_button" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="8dp" android:layout_marginStart="0dp" android:text="@string/main_play" android:textAllCaps="true" android:textColor="@color/primary_text"/>
+</LinearLayout>
+</LinearLayout>

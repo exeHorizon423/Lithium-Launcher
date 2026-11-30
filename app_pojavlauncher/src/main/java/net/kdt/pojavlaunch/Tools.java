@@ -309,7 +309,6 @@ public final class Tools {
 
         // Pre-process specific files
         disableSplash(gamedir);
-        String[] launchArgs = getMinecraftClientArgs(minecraftAccount, versionInfo, gamedir);
 
         // Select the appropriate openGL version
         OldVersionsUtils.selectOpenGlVersion(versionInfo);
@@ -320,6 +319,7 @@ public final class Tools {
         List<String> javaArgList = new ArrayList<>();
 
         getCacioJavaArgs(javaArgList, runtime.javaVersion == 8);
+        net.kdt.pojavlaunch.lithium.ElyByLaunch.prepare(minecraftAccount, javaArgList);
 
         if (versionInfo.logging != null) {
             String configFile = Tools.DIR_DATA + "/security/" + versionInfo.logging.client.file.id.replace("client", "log4j-rce-patch");
@@ -337,6 +337,7 @@ public final class Tools {
         }
 
         javaArgList.addAll(Arrays.asList(getMinecraftJVMArgs(versionId, gamedir)));
+        String[] launchArgs = getMinecraftClientArgs(minecraftAccount, versionInfo, gamedir);
         javaArgList.add("-cp");
         javaArgList.add(launchClassPath + ":" + getLWJGL3ClassPath());
 
@@ -1436,6 +1437,6 @@ public final class Tools {
 
     public static boolean isLocalProfile(Context ctx){
         MinecraftAccount currentProfile = PojavProfile.getCurrentProfileContent(ctx, null);
-        return currentProfile == null || currentProfile.isLocal();
+        return currentProfile == null || currentProfile.isLocal() || currentProfile.isElyBy;
     }
 }

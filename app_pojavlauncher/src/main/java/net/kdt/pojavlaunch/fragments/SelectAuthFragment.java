@@ -24,6 +24,8 @@ public class SelectAuthFragment extends Fragment {
         Button mLocalButton = view.findViewById(R.id.button_local_authentication);
 
         mMicrosoftButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), MicrosoftLoginFragment.class, MicrosoftLoginFragment.TAG, null));
+        view.findViewById(R.id.button_elyby_authentication).setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                net.kdt.pojavlaunch.lithium.ElyByLoginFragment.class, net.kdt.pojavlaunch.lithium.ElyByLoginFragment.TAG, null));
         mLocalButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), LocalLoginFragment.class, LocalLoginFragment.TAG, null));
     }
 }

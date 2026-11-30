@@ -31,6 +31,14 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onCreatePreferences(Bundle b, String str) {
         addPreferencesFromResource(R.xml.pref_main);
         setupNotificationRequestPreference();
+        requirePreference("lithium_about").setOnPreferenceClickListener(preference -> {
+            new android.app.AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.lithium_about_title)
+                    .setMessage(R.string.lithium_about_text)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+            return true;
+        });
     }
 
     private void setupNotificationRequestPreference() {

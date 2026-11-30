@@ -1,5 +1,16 @@
 package net.kdt.pojavlaunch;
 
+import net.kdt.pojavlaunch.fragments.ProfileEditorFragment;
+import net.kdt.pojavlaunch.fragments.ProfileTypeSelectFragment;
+import net.kdt.pojavlaunch.fragments.LocalLoginFragment;
+import net.kdt.pojavlaunch.lithium.AccountController;
+import net.kdt.pojavlaunch.lithium.Accounts;
+import net.kdt.pojavlaunch.lithium.AccountsFragment;
+import net.kdt.pojavlaunch.lithium.ElyByLoginFragment;
+import net.kdt.pojavlaunch.lithium.Home;
+import net.kdt.pojavlaunch.lithium.SkinsFragment;
+import net.kdt.pojavlaunch.lithium.VersionsFragment;
+import net.kdt.pojavlaunch.value.MinecraftAccount;
 import static android.content.res.Configuration.ORIENTATION_PORTRAIT;
 import android.Manifest;
 import android.app.NotificationManager;
@@ -8,7 +19,6 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -17,12 +27,12 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.preference.PreferenceFragmentCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentContainerView;
 import androidx.fragment.app.FragmentManager;
 
 import com.kdt.mcgui.ProgressLayout;
-import com.kdt.mcgui.mcAccountSpinner;
 
 import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
@@ -51,7 +61,7 @@ import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
 import java.lang.ref.WeakReference;
 import java.text.ParseException;
 
-public class LauncherActivity extends BaseActivity {
+public class LauncherActivity extends BaseActivity implements AccountController.Host {
     public static final String SETTING_FRAGMENT_TAG = "SETTINGS_FRAGMENT";
 
     public final ActivityResultLauncher<Object> modInstallerLauncher =
@@ -59,22 +69,64 @@ public class LauncherActivity extends BaseActivity {
                 if(data != null) Tools.launchModInstaller(this, data);
             });
 
-    private mcAccountSpinner mAccountSpinner;
+    private AccountController mAccounts;
+    private View mAccountChip;
+    private final Runnable mChipObserver = () -> Home.bindChip(mAccountChip);
     private FragmentContainerView mFragmentView;
-    private ImageButton mSettingsButton;
     private ProgressLayout mProgressLayout;
     private ProgressServiceKeeper mProgressServiceKeeper;
     private ModloaderInstallTracker mInstallTracker;
     private NotificationManager mNotificationManager;
 
-    /* Allows to switch from one button "type" to another */
+    private static final int[] NAV_IDS = {R.id.nav_home, R.id.nav_accounts, R.id.nav_skins, R.id.nav_versions, R.id.nav_settings};
+
+    /* Highlights the navigation entry of the visible screen */
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
         @Override
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
-            mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
-                    ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
+            if(f.getId() != R.id.container_fragment) return;
+            int selected = R.id.nav_settings;
+            if(f instanceof MainMenuFragment) selected = R.id.nav_home;
+            else if(f instanceof AccountsFragment || f instanceof SelectAuthFragment || f instanceof LocalLoginFragment
+                    || f instanceof ElyByLoginFragment || f instanceof MicrosoftLoginFragment) selected = R.id.nav_accounts;
+            else if(f instanceof SkinsFragment) selected = R.id.nav_skins;
+            else if(f instanceof VersionsFragment || f instanceof ProfileEditorFragment || f instanceof ProfileTypeSelectFragment) selected = R.id.nav_versions;
+            else if(!(f instanceof PreferenceFragmentCompat)) return;
+            for(int id : NAV_IDS) findViewById(id).setSelected(id == selected);
         }
     };
+
+    private void openSection(Class<? extends Fragment> section, String tag) {
+        if(getSupportFragmentManager().isStateSaved()) return;
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.container_fragment);
+        if(current != null && current.getClass() == section) return;
+        getSupportFragmentManager().popBackStackImmediate("ROOT", 0);
+        if(section != MainMenuFragment.class) Tools.swapFragment(this, section, tag, null);
+    }
+
+    private void setupNavigation() {
+        findViewById(R.id.nav_home).setOnClickListener(v -> openSection(MainMenuFragment.class, MainMenuFragment.TAG));
+        findViewById(R.id.nav_accounts).setOnClickListener(v -> openSection(AccountsFragment.class, AccountsFragment.TAG));
+        findViewById(R.id.nav_skins).setOnClickListener(v -> openSection(SkinsFragment.class, SkinsFragment.TAG));
+        findViewById(R.id.nav_versions).setOnClickListener(v -> openSection(VersionsFragment.class, VersionsFragment.TAG));
+        findViewById(R.id.nav_settings).setOnClickListener(v -> openSection(LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG));
+        mAccountChip.setOnClickListener(v -> openSection(AccountsFragment.class, AccountsFragment.TAG));
+    }
+
+    private void showDownloadFailed(Throwable error, String message) {
+        runOnUiThread(() -> {
+            if(isFinishing() || isDestroyed()) {
+                Tools.showErrorRemote(message, error);
+                return;
+            }
+            new AlertDialog.Builder(this)
+                    .setTitle(message)
+                    .setMessage(String.valueOf(error.getMessage()))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.lithium_retry, (d, w) -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true))
+                    .show();
+        });
+    }
 
     /* Listener for the back button in settings */
     private final ExtraListener<String> mBackPreferenceListener = (key, value) -> {
@@ -84,23 +136,8 @@ public class LauncherActivity extends BaseActivity {
 
     /* Listener for the auth method selection screen */
     private final ExtraListener<Boolean> mSelectAuthMethod = (key, value) -> {
-        Fragment fragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
-        // Allow starting the add account only from the main menu, should it be moved to fragment itself ?
-        if(!(fragment instanceof MainMenuFragment)) return false;
-
         Tools.swapFragment(this, SelectAuthFragment.class, SelectAuthFragment.TAG, null);
         return false;
-    };
-
-    /* Listener for the settings fragment */
-    private final View.OnClickListener mSettingButtonListener = v -> {
-        Fragment fragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
-        if(fragment instanceof MainMenuFragment){
-            Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
-        } else{
-            // The setting button doubles as a home button now
-            Tools.backToMainMenu(this);
-        }
     };
 
     private final ExtraListener<Boolean> mLaunchGameListener = (key, value) -> {
@@ -120,7 +157,8 @@ public class LauncherActivity extends BaseActivity {
             return false;
         }
 
-        if(mAccountSpinner.getSelectedAccount() == null){
+        MinecraftAccount account = Accounts.current(this);
+        if(account == null){
             Toast.makeText(this, R.string.no_saved_accounts, Toast.LENGTH_LONG).show();
             ExtraCore.setValue(ExtraConstants.SELECT_AUTH_METHOD, true);
             return false;
@@ -129,7 +167,7 @@ public class LauncherActivity extends BaseActivity {
         JMinecraftVersionList.Version mcVersion = AsyncMinecraftDownloader.getListedVersion(normalizedVersionId);
 
         // Do not load when is a modded version or older than minecraft 1.3 on demo account
-        if (mAccountSpinner.getSelectedAccount().isDemo()) {
+        if (account.isDemo()) {
             boolean isOlderThan13 = true;
 
             if (mcVersion != null) {
@@ -148,7 +186,12 @@ public class LauncherActivity extends BaseActivity {
                 this,
                 mcVersion,
                 normalizedVersionId,
-                new ContextAwareDoneListener(this, normalizedVersionId)
+                new ContextAwareDoneListener(this, normalizedVersionId) {
+                    @Override
+                    public void onDownloadFailed(Throwable throwable) {
+                        showDownloadFailed(throwable, getString(R.string.mc_download_failed));
+                    }
+                }
         );
         return false;
     };
@@ -211,7 +254,10 @@ public class LauncherActivity extends BaseActivity {
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
         ProgressKeeper.addTaskCountListener((mProgressServiceKeeper = new ProgressServiceKeeper(this)));
 
-        mSettingsButton.setOnClickListener(mSettingButtonListener);
+        setupNavigation();
+        mAccounts = new AccountController(this);
+        AccountController.observe(mChipObserver);
+        Home.bindChip(mAccountChip);
         ProgressKeeper.addTaskCountListener(mProgressLayout);
         ExtraCore.addExtraListener(ExtraConstants.BACK_PREFERENCE, mBackPreferenceListener);
         ExtraCore.addExtraListener(ExtraConstants.SELECT_AUTH_METHOD, mSelectAuthMethod);
@@ -253,6 +299,8 @@ public class LauncherActivity extends BaseActivity {
     protected void onDestroy() {
         super.onDestroy();
         mProgressLayout.cleanUpObservers();
+        mAccounts.destroy();
+        AccountController.stopObserving(mChipObserver);
         ProgressKeeper.removeTaskCountListener(mProgressLayout);
         ProgressKeeper.removeTaskCountListener(mProgressServiceKeeper);
         ExtraCore.removeExtraListenerFromValue(ExtraConstants.BACK_PREFERENCE, mBackPreferenceListener);
@@ -279,6 +327,11 @@ public class LauncherActivity extends BaseActivity {
         }
 
         super.onBackPressed();
+    }
+
+    @Override
+    public AccountController accountController() {
+        return mAccounts;
     }
 
     @Override
@@ -353,8 +406,7 @@ public class LauncherActivity extends BaseActivity {
     /** Stuff all the view boilerplate here */
     private void bindViews(){
         mFragmentView = findViewById(R.id.container_fragment);
-        mSettingsButton = findViewById(R.id.setting_button);
-        mAccountSpinner = findViewById(R.id.account_spinner);
+        mAccountChip = findViewById(R.id.account_chip);
         mProgressLayout = findViewById(R.id.progress_layout);
     }
 }

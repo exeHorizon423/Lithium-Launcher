@@ -70,4 +70,5 @@
 
 
 
+    <Preference android:key="lithium_about" android:title="@string/lithium_about"/>
 </PreferenceScreen>

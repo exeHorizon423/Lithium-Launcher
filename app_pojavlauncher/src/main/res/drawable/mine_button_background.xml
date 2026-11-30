@@ -1,6 +1,7 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="true" android:drawable="@drawable/mine_button_focused" />
-    <item android:state_enabled="false" android:drawable="@drawable/mine_button_focused" />
-    <item android:drawable="@drawable/mine_button_unfocused" />
+<item android:state_enabled="false"><layer-list><item><shape><solid android:color="#2A2E30"/><corners android:radius="8dp"/></shape></item><item android:bottom="4dp"><shape><solid android:color="#3A3F41"/><corners android:radius="8dp"/></shape></item></layer-list></item>
+<item android:state_pressed="true"><layer-list><item><shape><solid android:color="#1E4713"/><corners android:radius="8dp"/></shape></item><item android:bottom="4dp"><shape><solid android:color="#2F6B1F"/><corners android:radius="8dp"/></shape></item></layer-list></item>
+<item android:state_focused="true"><layer-list><item><shape><solid android:color="#1E4713"/><corners android:radius="8dp"/></shape></item><item android:bottom="4dp"><shape><solid android:color="#4CA634"/><corners android:radius="8dp"/></shape></item></layer-list></item>
+<item><layer-list><item><shape><solid android:color="#26561A"/><corners android:radius="8dp"/></shape></item><item android:bottom="4dp"><shape><solid android:color="#3C8527"/><corners android:radius="8dp"/></shape></item></layer-list></item>
 </selector>

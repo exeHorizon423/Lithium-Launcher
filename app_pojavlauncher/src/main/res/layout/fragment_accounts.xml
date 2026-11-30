@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background_app" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lithium_nav_accounts" android:textSize="22sp" android:textColor="@color/primary_text" android:textStyle="bold"/><com.kdt.mcgui.MineButton android:id="@+id/accounts_add" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="10dp" android:paddingHorizontal="16dp" android:text="@string/lithium_add_account" android:textColor="@color/primary_text" android:textAllCaps="false" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lithium_accounts_empty" android:textSize="13sp" android:textColor="@color/secondary_text" android:id="@+id/accounts_empty" android:layout_marginTop="16dp"/><LinearLayout android:id="@+id/accounts_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" >
+
+</LinearLayout>
+</LinearLayout>
+</ScrollView>

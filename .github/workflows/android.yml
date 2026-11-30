@@ -10,67 +10,76 @@ permissions:
 
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: arm64, abi: arm64-v8a, artifact: Lithium-Launcher-arm64 }
+          - { arch: x86_64, abi: x86_64, artifact: emulator-test-apk }
     runs-on: ubuntu-22.04
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          submodules: recursive
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-
-      - name: Get LTW renderer
-        run: |
-          mkdir -p app_pojavlauncher/libs
-          curl -fL --retry 3 -o app_pojavlauncher/libs/ltw-release.aar \
-            https://github.com/PojavLauncherTeam/LTW/releases/latest/download/ltw-release.aar
-
-      - name: Get Java runtimes from the official release APK
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download -R PojavLauncherTeam/PojavLauncher -p '*.apk' -D "$RUNNER_TEMP/rel"
-          ls -l "$RUNNER_TEMP/rel"
-          apk=$(ls -S "$RUNNER_TEMP"/rel/*.apk | head -n 1)
-          unzip -q "$apk" 'assets/components/jre*' -d "$RUNNER_TEMP/apk"
-          for d in jre jre-new jre-21; do
-            test -f "$RUNNER_TEMP/apk/assets/components/$d/version"
-            rm -rf "app_pojavlauncher/src/main/assets/components/$d"
-            cp -r "$RUNNER_TEMP/apk/assets/components/$d" app_pojavlauncher/src/main/assets/components/
-          done
-
-      - name: Keep only the ARM64 runtimes
-        run: |
-          cd app_pojavlauncher/src/main/assets/components
-          for d in jre jre-new jre-21; do
-            test -f "$d/bin-arm64.tar.xz"
-            rm -f "$d/bin-arm.tar.xz" "$d/bin-x86.tar.xz" "$d/bin-x86_64.tar.xz"
-          done
-
+      - name: Fetch runtimes and libraries
+        run: bash scripts/ci/prepare.sh ${{ matrix.arch }}
       - name: Build helper JARs
-        run: |
-          bash scripts/languagelist_updater.sh
-          gradle :jre_lwjgl3glfw:build --no-daemon
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        run: bash scripts/ci/gradle.sh :jre_lwjgl3glfw:build
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Build debug APK
-        run: gradle :app_pojavlauncher:assembleDebug --no-daemon --stacktrace
-
+        run: bash scripts/ci/gradle.sh :app_pojavlauncher:assembleDebug -PlithiumAbi=${{ matrix.abi }}
       - uses: actions/upload-artifact@v4
         with:
-          name: app-debug
+          name: ${{ matrix.artifact }}
           path: app_pojavlauncher/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+  screens:
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: emulator-test-apk
+          path: apk
+      - name: Prepare the emulator host
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          pip install pillow
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 scripts/ci/ui_test.py "$(ls apk/*.apk | head -n 1)"
+      - name: Publish screenshots to the lithium/screens branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d screens ] || exit 0
+          cd screens
+          git init -q -b lithium/screens
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" lithium/screens

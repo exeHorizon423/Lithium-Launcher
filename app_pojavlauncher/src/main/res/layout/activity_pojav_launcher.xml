@@ -1,51 +1,35 @@
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/transparent">
-
-    <com.kdt.mcgui.mcAccountSpinner
-        android:id="@+id/account_spinner"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_52sdp"
-
-        android:dropDownWidth="@dimen/_250sdp"
-        android:dropDownVerticalOffset="@dimen/_52sdp"
-
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageButton
-        android:id="@+id/setting_button"
-        android:layout_width="@dimen/_52sdp"
-        android:layout_height="@dimen/_52sdp"
-        android:background="?attr/selectableItemBackground"
-        android:src="@drawable/ic_menu_settings"
-        android:scaleType="fitCenter"
-        android:paddingVertical="@dimen/_8sdp"
-
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Holding most of the dynamic content -->
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/container_fragment"
-
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/progress_layout"
-        app:layout_constraintTop_toBottomOf="@+id/account_spinner" />
-
-
-    <com.kdt.mcgui.ProgressLayout
-        android:id="@+id/progress_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        app:layout_constraintBottom_toBottomOf="parent" />
-
-
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/background_app">
+<LinearLayout android:id="@+id/top_bar" android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp" android:background="@color/background_status_bar">
+<ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/lithium_block" android:importantForAccessibility="no"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="@string/lithium_wordmark" android:textColor="@color/primary_text" android:textSize="16sp" android:textStyle="bold" android:letterSpacing="0.12" android:maxLines="1"/>
+<LinearLayout android:id="@+id/account_chip" android:layout_width="wrap_content" android:layout_height="42dp" android:gravity="center_vertical" android:paddingHorizontal="8dp" android:background="@drawable/lithium_card" android:clickable="true" android:focusable="true">
+<ImageView android:id="@+id/chip_head" android:layout_width="28dp" android:layout_height="28dp" android:importantForAccessibility="no"/>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="8dp" android:layout_marginEnd="4dp">
+<TextView android:id="@+id/chip_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="150dp" android:maxLines="1" android:ellipsize="end" android:textColor="@color/primary_text" android:textSize="13sp" android:textStyle="bold"/>
+<TextView android:id="@+id/chip_type" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/secondary_text" android:textSize="10sp"/>
+</LinearLayout></LinearLayout></LinearLayout>
+<androidx.fragment.app.FragmentContainerView android:id="@+id/container_fragment" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+<com.kdt.mcgui.ProgressLayout android:id="@+id/progress_layout" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/background_status_bar" android:paddingHorizontal="4dp">
+<LinearLayout android:id="@+id/nav_home" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_nav_item" android:clickable="true" android:focusable="true" android:contentDescription="@string/lithium_nav_play">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/lithium_ic_play" app:tint="@color/lithium_nav_tint" android:duplicateParentState="true" android:importantForAccessibility="no"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lithium_nav_play" android:textSize="11sp" android:textColor="@color/lithium_nav_tint" android:duplicateParentState="true" android:maxLines="1"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/nav_accounts" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_nav_item" android:clickable="true" android:focusable="true" android:contentDescription="@string/lithium_nav_accounts">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/lithium_ic_accounts" app:tint="@color/lithium_nav_tint" android:duplicateParentState="true" android:importantForAccessibility="no"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lithium_nav_accounts" android:textSize="11sp" android:textColor="@color/lithium_nav_tint" android:duplicateParentState="true" android:maxLines="1"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/nav_skins" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_nav_item" android:clickable="true" android:focusable="true" android:contentDescription="@string/lithium_nav_skins">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/lithium_ic_skins" app:tint="@color/lithium_nav_tint" android:duplicateParentState="true" android:importantForAccessibility="no"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lithium_nav_skins" android:textSize="11sp" android:textColor="@color/lithium_nav_tint" android:duplicateParentState="true" android:maxLines="1"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/nav_versions" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_nav_item" android:clickable="true" android:focusable="true" android:contentDescription="@string/lithium_nav_versions">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/lithium_ic_versions" app:tint="@color/lithium_nav_tint" android:duplicateParentState="true" android:importantForAccessibility="no"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lithium_nav_versions" android:textSize="11sp" android:textColor="@color/lithium_nav_tint" android:duplicateParentState="true" android:maxLines="1"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/nav_settings" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/lithium_nav_item" android:clickable="true" android:focusable="true" android:contentDescription="@string/lithium_nav_settings">
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_menu_settings" app:tint="@color/lithium_nav_tint" android:duplicateParentState="true" android:importantForAccessibility="no"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lithium_nav_settings" android:textSize="11sp" android:textColor="@color/lithium_nav_tint" android:duplicateParentState="true" android:maxLines="1"/>
+</LinearLayout>
+</LinearLayout></LinearLayout>

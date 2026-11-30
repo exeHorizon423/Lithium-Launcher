@@ -6,8 +6,6 @@ import static net.kdt.pojavlaunch.Tools.shareLog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
-import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -21,6 +19,8 @@ import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
+import net.kdt.pojavlaunch.lithium.AccountController;
+import net.kdt.pojavlaunch.lithium.Home;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
 import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
@@ -32,6 +32,9 @@ public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
 
     private mcVersionSpinner mVersionSpinner;
+    private final Runnable mAccountObserver = () -> {
+        if (getView() != null) Home.bindGreeting(this, getView());
+    };
 
     public MainMenuFragment(){
         super(R.layout.fragment_launcher);
@@ -39,44 +42,36 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        Button mNewsButton = view.findViewById(R.id.news_button);
-        Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
-        Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
-        Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
-        Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
-
-        ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
-        Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+        Home.bindGreeting(this, view);
+        Home.bindNews(this, view);
+        AccountController.observe(mAccountObserver);
 
-        mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
-        mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
-        mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
-        mInstallJarButton.setOnLongClickListener(v->{
+        view.findViewById(R.id.custom_control_button).setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
+        view.findViewById(R.id.install_jar_button).setOnClickListener(v -> runInstallerWithConfirmation(false));
+        view.findViewById(R.id.install_jar_button).setOnLongClickListener(v->{
             runInstallerWithConfirmation(true);
             return true;
         });
-        mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
-
-        mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
-
-        mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
-
-        mOpenDirectoryButton.setOnClickListener((v)-> {
+        view.findViewById(R.id.edit_profile_button).setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
+        view.findViewById(R.id.play_button).setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
+        view.findViewById(R.id.share_logs_button).setOnClickListener(v -> shareLog(requireContext()));
+        view.findViewById(R.id.open_files_button).setOnClickListener(v -> {
             Tools.switchDemo(Tools.isDemoProfile(v.getContext())); // avoid switching accounts being able to access
             if(Tools.isDemoProfile(v.getContext())){
                 Toast.makeText(v.getContext(), R.string.toast_not_available_demo, Toast.LENGTH_LONG).show();
                 return;
             }
-
             openPath(v.getContext(), getCurrentProfileDirectory(), false);
         });
+        view.findViewById(R.id.controller_button).setOnClickListener(v ->
+                Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null));
+    }
 
-
-        mNewsButton.setOnLongClickListener((v)->{
-            Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
-            return true;
-        });
+    @Override
+    public void onDestroyView() {
+        AccountController.stopObserving(mAccountObserver);
+        super.onDestroyView();
     }
 
     private File getCurrentProfileDirectory() {

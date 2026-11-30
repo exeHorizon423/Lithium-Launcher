@@ -3,6 +3,13 @@
     <!-- Light or not? -->
     <style name="AppTheme" parent="@style/Theme.AppCompat.NoActionBar">
         <item name="windowNoTitle">true</item>
+        <item name="colorPrimary">@color/background_status_bar</item>
+        <item name="colorAccent">@color/lithium_accent</item>
+        <item name="colorControlActivated">@color/lithium_accent</item>
+        <item name="android:colorBackground">@color/background_app</item>
+        <item name="android:windowBackground">@color/background_app</item>
+        <item name="alertDialogTheme">@style/LithiumDialog</item>
+        <item name="android:alertDialogTheme">@style/LithiumFrameworkDialog</item>
         <item name="windowActionBar">false</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:statusBarColor">@color/background_status_bar</item>
@@ -38,5 +45,13 @@
         <item name="android:id">@id/dimension_tracker</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
+    </style>
+
+    <style name="LithiumDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/lithium_accent</item>
+        <item name="android:windowBackground">@drawable/lithium_dialog</item>
+    </style>
+    <style name="LithiumFrameworkDialog" parent="@android:style/Theme.DeviceDefault.Dialog.Alert">
+        <item name="android:colorAccent">@color/lithium_accent</item>
     </style>
 </resources>
