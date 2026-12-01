@@ -1,0 +1,5 @@
+PASS launcher opens
+PASS Ely.by rejects a fake login and the message is shown: Invalid credentials. Invalid username or password.
+PASS offline profile saved and listed
+PASS offline avatar applied
+PASS no crash in logcat
