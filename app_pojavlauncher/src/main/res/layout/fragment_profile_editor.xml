@@ -89,6 +89,8 @@
 
             <Button
                 android:id="@+id/vprof_editor_version_button"
+                android:background="@drawable/lithium_card"
+                android:textAllCaps="false"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
                 android:paddingHorizontal="@dimen/padding_large"
@@ -128,6 +130,8 @@
 
             <Button
                 android:id="@+id/vprof_editor_ctrl_button"
+                android:background="@drawable/lithium_card"
+                android:textAllCaps="false"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
                 android:paddingHorizontal="@dimen/padding_large"
@@ -166,7 +170,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
 
-                android:text="Custom path"
+                android:text="@string/lithium_game_directory"
 
                 app:layout_constraintBottom_toTopOf="@+id/vprof_editor_path"
                 app:layout_constraintStart_toStartOf="@+id/vprof_editor_path" />
@@ -192,6 +196,8 @@
 
             <Button
                 android:id="@+id/vprof_editor_path_button"
+                android:background="@drawable/lithium_card"
+                android:textAllCaps="false"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
                 android:paddingHorizontal="@dimen/padding_large"
@@ -286,6 +292,7 @@
 
         <com.kdt.mcgui.MineButton
             android:id="@+id/vprof_editor_delete_button"
+            android:background="@drawable/lithium_card"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

@@ -7,8 +7,6 @@
     app:key=""
     >
 
-    <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
-
     <PreferenceCategory
         android:title="@string/preference_category_main_categories"
         >
@@ -18,7 +16,7 @@
             android:title="@string/preference_video_title"
             android:summary="@string/preference_video_description"
             android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceVideoFragment"
-            android:icon="@drawable/ic_setting_video"
+            android:icon="@drawable/lithium_ic_video"
             />
 
         <Preference
@@ -26,7 +24,7 @@
             android:title="@string/preference_control_title"
             android:summary="@string/preference_control_description"
             android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceControlFragment"
-            android:icon="@drawable/ic_menu_custom_controls"
+            android:icon="@drawable/lithium_ic_touch"
             />
 
         <Preference
@@ -34,7 +32,7 @@
             android:title="@string/preference_java_title"
             android:summary="@string/preference_java_description"
             android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceJavaFragment"
-            android:icon="@drawable/ic_setting_java_runtime"
+            android:icon="@drawable/lithium_ic_java"
             />
 
         <Preference
@@ -42,12 +40,12 @@
             android:title="@string/preference_misc_title"
             android:summary="@string/preference_misc_description"
             android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceMiscellaneousFragment"
-            android:icon="@drawable/ic_setting_misc"
+            android:icon="@drawable/lithium_ic_misc"
             />
 
 
         <Preference
-            android:key="experimental_screen_setting"
+            android:key="experimental_screen_setting" android:icon="@drawable/lithium_ic_flask"
             android:title="@string/preference_experimental_title"
             android:summary="@string/preference_experimental_description"
             android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceExperimentalFragment"
@@ -70,5 +68,6 @@
 
 
 
-    <Preference android:key="lithium_about" android:title="@string/lithium_about"/>
+    <Preference android:key="lithium_accounts" android:title="@string/lithium_manage_accounts" android:icon="@drawable/lithium_ic_accounts"/>
+    <Preference android:key="lithium_about" android:title="@string/lithium_about" android:icon="@drawable/lithium_ic_info"/>
 </PreferenceScreen>

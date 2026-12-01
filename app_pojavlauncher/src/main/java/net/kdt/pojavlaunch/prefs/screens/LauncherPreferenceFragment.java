@@ -25,12 +25,18 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         view.setBackgroundColor(getResources().getColor(R.color.background_app));
         super.onViewCreated(view, savedInstanceState);
+        net.kdt.pojavlaunch.lithium.SettingsStyle.apply(this);
     }
 
     @Override
     public void onCreatePreferences(Bundle b, String str) {
         addPreferencesFromResource(R.xml.pref_main);
         setupNotificationRequestPreference();
+        requirePreference("lithium_accounts").setOnPreferenceClickListener(preference -> {
+            net.kdt.pojavlaunch.Tools.swapFragment(requireActivity(), net.kdt.pojavlaunch.lithium.AccountsFragment.class,
+                    net.kdt.pojavlaunch.lithium.AccountsFragment.TAG, null);
+            return true;
+        });
         requirePreference("lithium_about").setOnPreferenceClickListener(preference -> {
             new android.app.AlertDialog.Builder(requireContext())
                     .setTitle(R.string.lithium_about_title)

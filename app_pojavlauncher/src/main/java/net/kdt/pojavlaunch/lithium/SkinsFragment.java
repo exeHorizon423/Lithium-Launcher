@@ -32,7 +32,7 @@ public class SkinsFragment extends Fragment {
 
     private final ActivityResultLauncher<String> mImport =
             registerForActivityResult(new ActivityResultContracts.GetContent(), this::importSkin);
-    private final Runnable mObserver = this::reloadAccount;
+    private final Runnable mObserver = this::onAccountChanged;
 
     private MinecraftAccount mAccount;
     private File mSelected;
@@ -72,6 +72,18 @@ public class SkinsFragment extends Fragment {
 
     private boolean slim() {
         return mModel.getCheckedRadioButtonId() == R.id.skin_model_slim;
+    }
+
+    /** Redraw only when a different account is selected, so that status messages stay visible. */
+    private void onAccountChanged() {
+        if (getView() == null) return;
+        MinecraftAccount current = Accounts.current(requireContext());
+        if (current != null && mAccount != null && current.username.equals(mAccount.username)
+                && current.isElyBy == mAccount.isElyBy && current.isMicrosoft == mAccount.isMicrosoft) {
+            mAccount = current;
+            return;
+        }
+        reloadAccount();
     }
 
     private void reloadAccount() {

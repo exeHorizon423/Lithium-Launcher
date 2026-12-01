@@ -6,5 +6,5 @@
 <TextView android:id="@+id/row_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/secondary_text" android:textSize="12sp"/>
 </LinearLayout>
 <TextView android:id="@+id/row_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lithium_active" android:textColor="@color/lithium_accent" android:textSize="12sp" android:textStyle="bold"/>
-<ImageButton android:id="@+id/row_remove" android:layout_width="52dp" android:layout_height="match_parent" android:background="?android:attr/selectableItemBackground" android:src="@drawable/ic_menu_delete_forever" android:contentDescription="@string/global_delete"/>
+<ImageButton android:id="@+id/row_remove" android:layout_width="52dp" android:layout_height="match_parent" android:padding="15dp" android:scaleType="fitCenter" android:background="?android:attr/selectableItemBackground" android:src="@drawable/ic_menu_delete_forever" android:contentDescription="@string/global_delete"/>
 </LinearLayout>

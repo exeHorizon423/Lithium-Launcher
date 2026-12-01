@@ -40,6 +40,12 @@ jobs:
           java-version: '17'
       - name: Build debug APK
         run: bash scripts/ci/gradle.sh :app_pojavlauncher:assembleDebug -PlithiumAbi=${{ matrix.abi }}
+      - name: Report APK contents
+        run: |
+          apk=$(ls app_pojavlauncher/build/outputs/apk/debug/*.apk | head -n 1)
+          abis=$(unzip -Z1 "$apk" | grep '^lib/' | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          agent=$(unzip -Z1 "$apk" | grep -c 'authlib_injector/authlib-injector.jar')
+          echo "::notice title=APK ${{ matrix.arch }}::ABIs ${abis}| authlib-injector ${agent} | $(du -m "$apk" | cut -f1) MB"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}

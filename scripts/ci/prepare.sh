@@ -22,7 +22,6 @@ done
 
 gh release download v1.2.7 -R yushijinhun/authlib-injector -p 'authlib-injector-*.jar' -D "$RUNNER_TEMP/authlib"
 cp "$RUNNER_TEMP"/authlib/authlib-injector-*.jar "$assets/authlib_injector/authlib-injector.jar"
-unzip -p "$assets/authlib_injector/authlib-injector.jar" META-INF/MANIFEST.MF | grep -i premain-class
-echo "::notice title=authlib-injector::sha256 $(sha256sum "$assets/authlib_injector/authlib-injector.jar" | cut -d' ' -f1)"
+echo "eaf14bc5acffc7d885bd5bd5942b99f36d6299302beae356b2fc5807fe42652b  $assets/authlib_injector/authlib-injector.jar" | sha256sum -c -
 
 bash scripts/languagelist_updater.sh
