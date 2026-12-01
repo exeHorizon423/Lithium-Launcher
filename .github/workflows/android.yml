@@ -89,3 +89,27 @@ jobs:
           git add .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots for ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" lithium/screens
+
+  release:
+    # Publishes the ARM64 APK at a fixed address that needs no GitHub login.
+    needs: build
+    if: github.ref == 'refs/heads/lithium/ui'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Lithium-Launcher-arm64
+          path: apk
+      - name: Publish the test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp "$(ls apk/*.apk | head -n 1)" Lithium-Launcher-arm64.apk
+          gh release view lithium-test >/dev/null 2>&1 || gh release create lithium-test --target "$GITHUB_SHA" --prerelease \
+            --title "Lithium Launcher (test build)" \
+            --notes "Debug test build for ARM64 phones. Based on PojavLauncher (LGPL-3.0); includes authlib-injector (AGPL-3.0). Source: the lithium/ui branch of this repository."
+          gh release upload lithium-test Lithium-Launcher-arm64.apk --clobber
+          echo "::notice title=Download::https://github.com/${GITHUB_REPOSITORY}/releases/download/lithium-test/Lithium-Launcher-arm64.apk"
