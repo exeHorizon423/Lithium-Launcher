@@ -1,128 +1,67 @@
-<h1 align="center">PojavLauncher</h1>
+# Lithium Launcher
 
-<img src="https://github.com/PojavLauncherTeam/PojavLauncher/blob/v3_openjdk/app_pojavlauncher/src/main/assets/pojavlauncher.png" align="left" width="130" height="150" alt="PojavLauncher logo">
+A Minecraft: Java Edition launcher for ARM64 Android phones, with a new interface.
 
-[![Android CI](https://github.com/PojavLauncherTeam/PojavLauncher/workflows/Android%20CI/badge.svg)](https://github.com/PojavLauncherTeam/PojavLauncher/actions)
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/PojavLauncherTeam/PojavLauncher)](https://github.com/PojavLauncherTeam/PojavLauncher/actions)
-[![Crowdin](https://badges.crowdin.net/pojavlauncher/localized.svg)](https://crowdin.com/project/pojavlauncher)
-[![Discord](https://img.shields.io/discord/724163890803638273.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.com/invite/aenk3EUvER)
-[![Twitter Follow](https://img.shields.io/twitter/follow/plaunchteam?color=blue&style=flat-square)](https://twitter.com/PLaunchTeam)
+**Lithium Launcher is a modified version of [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher).** The game engine and most of the code are the work of the PojavLauncher team and its contributors.
 
-*From [Boardwalk](https://github.com/zhuowei/Boardwalk)'s ashes here comes PojavLauncher!*
+> **Not an official Minecraft product.** Not approved by or associated with Mojang or Microsoft. It is also not affiliated with or endorsed by the PojavLauncher team or Ely.by.
 
-PojavLauncher is a launcher that allows you to play Minecraft: Java Edition on your Android and [iOS](https://github.com/PojavLauncherTeam/PojavLauncher_iOS) devices.
+## Important notice: accounts and downloads
 
-For more details, check out our [wiki](https://pojavlauncher.app/)!
+**We have not added any bypass.** The account check inherited from PojavLauncher is still in place, and it also applies to Ely.by accounts.
 
-## Important Notes
+| | Microsoft (owns Minecraft) | Ely.by | Offline |
+|---|---|---|---|
+| Download Minecraft versions and files | Yes | **No** | **No** |
+| Install mod loaders or run a .jar installer | Yes | **No** | **No** |
+| Start a version whose files are already downloaded | Yes | Yes | Yes |
+| Skin and cape | Upload and change in the launcher | Managed on the Ely.by website | Preview in the launcher only |
 
-**PojavLauncher has been discontinued** and is no longer supported. Its successor is available [here](https://github.com/AngelAuraMC/Amethyst-Android).
+- To download Minecraft you must sign in with a **Microsoft account that owns Minecraft: Java Edition**. Buy it from [minecraft.net](https://www.minecraft.net).
+- An **Ely.by account is not a Minecraft licence.** Signing in with Ely.by does not unlock downloads.
+- A Microsoft account without the game gets Minecraft's demo mode.
+- This project does not support piracy. Please do not ask for a way around these checks.
 
-## Table of Contents
+**বাংলায়:** আমরা কোনো বাইপাস যোগ করিনি। Minecraft কেনা Microsoft account ছাড়া কোনো Minecraft version download হবে না, Ely.by বা Offline account দিয়েও না। Ely.by account মানে Minecraft কেনা নয়।
 
-* [Introduction](#introduction)
-* [Getting PojavLauncher](#getting-pojavlauncher)
-* [Building](#building)
-    * [Quick Build (Recommended)](#quick-build-recommended)
-    * [Detailed Build](#detailed-build)
-* [Current Status](#current-status)
-* [Known Issues](#known-issues)
-* [FAQ](#faq)
-* [Contributing](#contributing)
-* [Support](#support)
-* [License](#license)
-* [Credits & Dependencies](#credits--dependencies)
-* [Roadmap](#roadmap)
+## Features
 
-## Introduction
+- New dark interface with Play, Accounts, Skins, Versions and Settings tabs
+- Microsoft, Ely.by and offline accounts, with an account manager
+- Skin import and preview (Classic and Slim); upload and cape selection for Microsoft accounts
+- Ely.by skins in game through authlib-injector
+- Installed version management and Minecraft news cards
 
-* PojavLauncher is a Minecraft: Java Edition launcher for Android and iOS based on [Boardwalk](https://github.com/zhuowei/Boardwalk)
-* This launcher can launch almost all available Minecraft versions ranging from rd-132211 to 1.21 snapshots (including Combat Test versions)
-* Modding via Forge and Fabric are also supported.
-* This repository contains source code for Android. For iOS/iPadOS, check out [PojavLauncher_iOS](https://github.com/PojavLauncherTeam/PojavLauncher_iOS).
+## Download
 
-## Getting PojavLauncher
+[Lithium-Launcher-arm64.apk](https://github.com/exeHorizon423/PojavLauncher/releases/download/lithium-test/Lithium-Launcher-arm64.apk) (test build)
 
-You can get PojavLauncher via three methods:
+This is a **debug test build**. Game download and launch, successful Microsoft and Ely.by sign-in, skin upload and capes have not been verified by automated tests.
 
-1. **Releases:** Download the prebuilt app from our [stable releases](https://github.com/PojavLauncherTeam/PojavLauncher/releases) or [automatic builds](https://github.com/PojavLauncherTeam/PojavLauncher/actions).
-2. **Google Play:** Get it from Google Play by clicking on this badge: [![Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png)](https://play.google.com/store/apps/details?id=net.kdt.pojavlaunch)
-3. **Build from Source:** Follow the [building instructions](#building) below.
+## Privacy
+
+Passwords are sent only to the sign-in service you choose (Microsoft or Ely.by). The Ely.by password is not stored; the launcher keeps the session token on your device.
+
+## Known limitations
+
+- ARM64 only
+- Engine supports versions up to the 1.21 snapshots, as in PojavLauncher
+- Dark theme only
+- In-game touch controls are unchanged from PojavLauncher
+- CurseForge is disabled (no API key)
 
 ## Building
 
-### Quick Build (Recommended)
+GitHub Actions builds the APK: see [`.github/workflows/android.yml`](.github/workflows/android.yml) and [`scripts/ci/`](scripts/ci/).
 
-The easiest way to build PojavLauncher is to use the pre-built JREs provided by our CI.
+## Credits
 
-1. Clone the repository: `git clone https://github.com/PojavLauncherTeam/PojavLauncher.git`
-2. Build the launcher: `./gradlew :app_pojavlauncher:assembleDebug` (Use `gradlew.bat` on Windows)
+- **[PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher)** by PojavLauncherTeam: the base of this project (LGPL-3.0). PojavLauncher has been discontinued; its successor is [Amethyst](https://github.com/AngelAuraMC/Amethyst-Android).
+- [Boardwalk](https://github.com/zhuowei/Boardwalk) by zhuowei: the project PojavLauncher grew from.
+- [authlib-injector](https://github.com/yushijinhun/authlib-injector) by yushijinhun: Ely.by support in game (AGPL-3.0).
+- [Ely.by](https://ely.by): account and skin service.
 
-The built APK will be located in `app_pojavlauncher/build/outputs/apk/debug/`.
-
-### Detailed Build
-
-If you need more control over the build process, follow these steps:
-
-1. **Java Runtime Environment (JRE):** Download the `jre8-pojav` artifact from our [CI auto builds](https://github.com/PojavLauncherTeam/android-openjdk-build-multiarch/actions).  This package contains pre-built JREs for all supported architectures.  If you need to build the JRE yourself, follow the instructions in the [android-openjdk-build-multiarch](https://github.com/PojavLauncherTeam/android-openjdk-build-multiarch) repository.
-
-2. **LWJGL:** The build instructions for the custom LWJGL are available over the [LWJGL repository](https://github.com/PojavLauncherTeam/lwjgl3).
-
-3. **Language List:** Because languages are auto-added by Crowdin, you need to run the language list generator before building. In the project directory, run:
-   * Linux/macOS:
-     ```bash
-     chmod +x scripts/languagelist_updater.sh
-     bash scripts/languagelist_updater.sh
-     ```
-   * Windows:
-     ```batch
-     scripts\languagelist_updater.bat
-     ```
-
-4. **Build GLFW stub:** `./gradlew :jre_lwjgl3glfw:build`
-
-5. **Build the launcher:** `./gradlew :app_pojavlauncher:assembleDebug` (Replace `gradlew` with `gradlew.bat` on Windows).
-
-## Current Status
-
-* [x] OpenJDK 8 Mobile port: ARM32, ARM64, x86, x86_64
-* [x] OpenJDK 17 Mobile port: ARM32, ARM64, x86, x86_64
-* [x] OpenJDK 21 Mobile port: ARM32, ARM64, x86, x86_64
-* [x] Headless mod installer
-* [x] Mod installer with GUI
-* [x] OpenGL in OpenJDK environment
-* [x] OpenAL (works on most devices)
-* [x] Support for Minecraft 1.12.2 and below
-* [x] Support for Minecraft 1.13 and above
-* [x] Support for Minecraft 1.17 (22w13a) and above
-* [x] Game surface zooming
-* [x] New input pipe rewritten to native code
-* [x] Rewritten entire controls system
-* [ ] More to come!
-
-## Known Issues
-
-See our [issue tracker](https://github.com/PojavLauncherTeam/PojavLauncher/issues) for a list of known issues and their current status.
-
-## FAQ
-
-See our [wiki](https://pojavlauncherteam.github.io/) for more information.
-
-## Contributing
-
-Contributions are welcome! We welcome any type of contribution, not only code. For example, you can help improve the [wiki](https://pojavlauncherteam.github.io/), contribute to the [translations](https://crowdin.com/project/pojavlauncher), or submit bug reports and feature requests.
-
-Any code change should be submitted as a pull request. The description should explain what the code does and give steps to execute it.
-
-## Support
-
-For support, please join our [Discord server](https://discord.com/invite/aenk3EUvER).
-
-## License
-
-PojavLauncher is licensed under [GNU LGPLv3](https://github.com/PojavLauncherTeam/PojavLauncher/blob/v3_openjdk/LICENSE).
-
-## Credits & Dependencies
+## Third-party components
 
 * [Boardwalk](https://github.com/zhuowei/Boardwalk) (JVM Launcher): Unknown License/[Apache License 2.0](https://github.com/zhuowei/Boardwalk/blob/master/LICENSE) or GNU GPLv2.
 * Android Support Libraries: [Apache License 2.0](https://android.googlesource.com/platform/prebuilts/maven_repo/android/+/master/NOTICE.txt).
@@ -137,15 +76,6 @@ PojavLauncher is licensed under [GNU LGPLv3](https://github.com/PojavLauncherTea
 * [virglrenderer](https://github.com/PojavLauncherTeam/virglrenderer): [MIT License](https://gitlab.freedesktop.org/virgl/virglrenderer/-/blob/master/COPYING).
 * Thanks to [MCHeads](https://mc-heads.net) for providing Minecraft avatars.
 
-## Roadmap
+## License
 
-We are currently focusing on:
-
-* Exploring new rendering technologies.
-
-Future plans include:
-
-* Improving stability and performance.
-* Enhancing the mod installation experience.
-
-We welcome community feedback and suggestions for our roadmap.  Please feel free to open a feature request in our [issue tracker](https://github.com/PojavLauncherTeam/PojavLauncher/issues).
+Like PojavLauncher, this project is licensed under [GNU LGPLv3](LICENSE). Bundled third-party components keep their own licences. Minecraft is a trademark of Mojang AB.
